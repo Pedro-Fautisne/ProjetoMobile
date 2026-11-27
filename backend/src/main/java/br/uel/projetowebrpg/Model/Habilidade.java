@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "talentos2")
+@Table(name = "talentos")
 public class Habilidade {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
