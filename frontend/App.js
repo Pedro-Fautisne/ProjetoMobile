@@ -7,7 +7,7 @@ import {
   StyleSheet,
   Image,
 } from 'react-native';
-import api from './src/services/api';
+import api from './src/service/api';
 import CardVintage from './src/componentes/CardVintage';
 
 export default function App() {
@@ -19,9 +19,9 @@ export default function App() {
     async function carregarHabilidades() {
       try {
         const resposta = await api.get('/habilidades');
-        setHabilidades(resposta.data);
+        console.log('Dados recebidos da API:', resposta.data);
+        setHabilidades(Array.isArray(resposta.data) ? resposta.data : []);
       } catch (err) {
-        console.log('Erro ao buscar habilidades:', err);
         setErro('Não foi possível conectar ao servidor.');
       } finally {
         setCarregando(false);
@@ -54,6 +54,13 @@ export default function App() {
           data={habilidades}
           keyExtractor={(item) => String(item.id)}
           ItemSeparatorComponent={() => <View style={styles.separador} />}
+          ListEmptyComponent={
+            <View style={styles.centralizado}>
+              <Text style={styles.textoStatus}>
+              Nenhuma habilidade encontrada no banco de dados.
+              </Text>
+            </View>
+          }
           renderItem={({ item }) => (
             <View style={styles.itemWrapper}>
               <CardVintage
@@ -82,19 +89,26 @@ const styles = StyleSheet.create({
     backgroundColor: '#2B211A',
   },
   imagemFundo: {
-    ...StyleSheet.absoluteFillObject,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     width: '100%',
     height: '100%',
+    zIndex: 0,
+
   },
   lista: {
     flex: 1,
     backgroundColor: 'transparent',
+    zIndex: 1,
   },
   conteudo: {
     paddingVertical: 40,
   },
   separador: {
-    height: 24,
+    height: 75,
   },
   itemWrapper: {
     width: '100%',
@@ -105,6 +119,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
+    zIndex: 1,
   },
   textoStatus: {
     color: '#EFE3C8',
