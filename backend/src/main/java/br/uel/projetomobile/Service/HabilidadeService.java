@@ -1,7 +1,7 @@
-package br.uel.projetowebrpg.Service;
+package br.uel.projetomobile.Service;
 
-import br.uel.projetowebrpg.Model.Habilidade;
-import br.uel.projetowebrpg.Repository.HabilidadesRepository;
+import br.uel.projetomobile.Model.Habilidade;
+import br.uel.projetomobile.Repository.HabilidadesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -56,7 +56,7 @@ public class HabilidadeService {
                     h.setRequisitos(habilidade_atualizada.getRequisitos());
                     h.setDescricao(habilidade_atualizada.getDescricao());
                     h.setKanji(habilidade_atualizada.getKanji());
-                    h.setImagemUrl(habilidade_atualizada.getimagemUrl());
+                    h.setImagemUrl(habilidade_atualizada.getImagemUrl());
                     return repository.save(h);
                 })
                 .orElseThrow(() -> new RuntimeException("Habilidade com id " + id + " não encontrado"));

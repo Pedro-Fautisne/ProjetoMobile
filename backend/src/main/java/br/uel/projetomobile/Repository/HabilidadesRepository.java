@@ -1,7 +1,7 @@
-package br.uel.projetowebrpg.Repository;
+package br.uel.projetomobile.Repository;
 
 
-import br.uel.projetowebrpg.Model.Habilidade;
+import br.uel.projetomobile.Model.Habilidade;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

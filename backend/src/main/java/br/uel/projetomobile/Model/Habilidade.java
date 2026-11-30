@@ -1,4 +1,4 @@
-package br.uel.projetowebrpg.Model;
+package br.uel.projetomobile.Model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -27,6 +27,7 @@ public class Habilidade {
     private String kanji;
 
     @Size(max = 200, message = "a url da imagem não deve passar de 200 caracteres")
+    @Column(name = "imagemUrl")
     private String imagemUrl;
 
     public Habilidade(String nome, String tipo, String pre_requisitos, String descricao, String kanji, String imagemUrl){
@@ -60,7 +61,7 @@ public class Habilidade {
         return this.kanji;
     }
 
-    public String getimagemUrl() {
+    public String getImagemUrl() {
         return this.imagemUrl;
     }
 

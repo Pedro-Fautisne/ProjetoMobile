@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
-import { FlatList, View, Text, ActivityIndicator, StyleSheet } from 'react-native';
-import api from './src/service/api';
+import {
+  FlatList,
+  View,
+  Text,
+  ActivityIndicator,
+  StyleSheet,
+  Image,
+} from 'react-native';
+import api from './src/services/api';
 import CardVintage from './src/componentes/CardVintage';
 
 export default function App() {
@@ -8,77 +15,86 @@ export default function App() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
 
-useEffect(() => {
+  useEffect(() => {
     async function carregarHabilidades() {
       try {
         const resposta = await api.get('/habilidades');
         setHabilidades(resposta.data);
-      }
-      
-      catch (err) {
+      } catch (err) {
+        console.log('Erro ao buscar habilidades:', err);
         setErro('Não foi possível conectar ao servidor.');
-      }
-      
-      finally {
+      } finally {
         setCarregando(false);
       }
     }
     carregarHabilidades();
   }, []);
 
-if (carregando) {
-    return (
-      <View style={styles.centralizado}>
-        <ActivityIndicator size="large" color="#EFE3C8" />
-        <Text style={styles.textoStatus}>Carregando talentos...</Text>
-      </View>
-    );
-  }
-
-  if (erro) {
-    return (
-      <View style={styles.centralizado}>
-        <Text style={styles.textoStatus}>{erro}</Text>
-      </View>
-    );
-  }
-
   return (
-    <FlatList
-      style={styles.lista}
-      contentContainerStyle={styles.conteudo}
-      data={habilidades}
-      keyExtractor={(item) => String(item.id)}
-      renderItem={({ item }) => {
-        const urlBanco = item.imagemUrl || item.imagem_url || item.imagemurl;
-        return (
-          <View style={styles.itemWrapper}>
-            <CardVintage
-            kanji={item.kanji || '技'}
-            nome={item.nome}
-            tipo={item.tipo}
-            requisitos={item.requisitos}
-            descricao={item.descricao}
-            imagem={
-              urlBanco
-                ? { uri: urlBanco.trim(), headers: { 'User-Agent': 'Mozilla/5.0' } }
-                : require('./assets/shiba.jpg')
-            }
-          />
+    <View style={styles.container}>
+      <Image
+        source={require('./assets/background.jpg')}
+        style={styles.imagemFundo}
+        resizeMode="cover"
+      />
+
+      {carregando ? (
+        <View style={styles.centralizado}>
+          <ActivityIndicator size="large" color="#EFE3C8" />
+          <Text style={styles.textoStatus}>Carregando o sistema...</Text>
         </View>
-      );
-      }}
-    />
+      ) : erro ? (
+        <View style={styles.centralizado}>
+          <Text style={styles.textoStatus}>{erro}</Text>
+        </View>
+      ) : (
+        <FlatList
+          style={styles.lista}
+          contentContainerStyle={styles.conteudo}
+          data={habilidades}
+          keyExtractor={(item) => String(item.id)}
+          ItemSeparatorComponent={() => <View style={styles.separador} />}
+          renderItem={({ item }) => (
+            <View style={styles.itemWrapper}>
+              <CardVintage
+                kanji={item.kanji || '技'}
+                nome={item.nome}
+                tipo={item.tipo}
+                requisitos={item.requisitos}
+                descricao={item.descricao}
+                imagem={
+                  item.imagemUrl
+                    ? { uri: item.imagemUrl }
+                    : require('./assets/shiba.jpg')
+                }
+              />
+            </View>
+          )}
+        />
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  lista: {
+  container: {
     flex: 1,
     backgroundColor: '#2B211A',
   },
+  imagemFundo: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%',
+  },
+  lista: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
   conteudo: {
     paddingVertical: 40,
+  },
+  separador: {
+    height: 24,
   },
   itemWrapper: {
     width: '100%',
@@ -88,7 +104,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#2B211A',
     padding: 20,
   },
   textoStatus: {
