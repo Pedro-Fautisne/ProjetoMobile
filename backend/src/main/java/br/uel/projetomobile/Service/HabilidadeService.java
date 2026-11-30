@@ -16,22 +16,18 @@ public class HabilidadeService {
         return repository.findAll();
     }
 
-    public List<Habilidade> listarOrdenado(String campo, String direcao) {
-        if (campo == null || campo.isEmpty()) {
-            return repository.findAll();
-        }
-
-        Sort.Direction ordenacao = direcao.equalsIgnoreCase("desc")
-                ? Sort.Direction.DESC : Sort.Direction.ASC;
-
-        Sort sort = Sort.by(ordenacao, campo);
-
-        return repository.findAll(sort);
-    }
-
     public Habilidade buscarHabilidade(Long id){
         return repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Habilidade com id " + id + " não encontrado"));
+    }
+
+    public List<Habilidade> buscaNavbar(String artefato){
+        if (artefato == null || artefato.isBlank()) {
+                return repository.findAll();
+        }
+
+        String artefatoLimpo = artefato.trim();
+        return repository.findByNomeContainingIgnoreCaseOrTipoContainingIgnoreCase(artefatoLimpo, artefatoLimpo);
     }
 
     public void adicionarHabilidade(Habilidade h){

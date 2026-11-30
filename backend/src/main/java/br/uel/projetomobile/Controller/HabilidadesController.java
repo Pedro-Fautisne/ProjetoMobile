@@ -36,6 +36,17 @@ public class HabilidadesController {
         }
     }
 
+    @GetMapping("/buscar")
+    public ResponseEntity<?> buscar(@RequestParam(defaultValue = "") String termo) {
+        try{
+            return ResponseEntity.ok(service.buscaNavbar(termo));
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.internalServerError()
+                    .body("Erro ao buscar habilidade: " + e.getMessage());
+        }
+    }
+
     @PostMapping
     public ResponseEntity<Habilidade> adicionar(@Valid @RequestBody Habilidade h){
         service.adicionarHabilidade(h);
