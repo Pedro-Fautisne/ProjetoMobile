@@ -15,7 +15,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@Controller
+@RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/habilidades")
 public class HabilidadesController {
 
@@ -31,7 +32,7 @@ public class HabilidadesController {
         return ResponseEntity.ok(service.listarHabilidades());
     }
 
-    @GetMapping("/id")
+    @GetMapping("/{id}")
     public ResponseEntity<Habilidade> buscar(@PathVariable Long id){
         try{
             return ResponseEntity.ok(service.buscarHabilidade(id));

@@ -23,11 +23,19 @@ public class Habilidade {
     @NotBlank(message = "o campo descrição é obrigatório")
     private String descricao;
 
-    public Habilidade(String nome, String tipo, String pre_requisitos, String descricao){
+    @Size(max = 20, message = "o kanji não deve passar de 20 caracteres")
+    private String kanji;
+
+    @Size(max = 200, message = "a url da imagem não deve passar de 200 caracteres")
+    private String imagemUrl;
+
+    public Habilidade(String nome, String tipo, String pre_requisitos, String descricao, String kanji, String imagemUrl){
         this.nome = nome;
         this.tipo = tipo;
         requisitos = pre_requisitos;
         this.descricao = descricao;
+        this.kanji = kanji;
+        this.imagemUrl = imagemUrl;
     }
 
     public Habilidade(){}
@@ -48,6 +56,14 @@ public class Habilidade {
         return this.descricao;
     }
 
+    public String getKanji() {
+        return this.kanji;
+    }
+
+    public String getimagemUrl() {
+        return this.imagemUrl;
+    }
+
     public void setNome(String nome){
         this.nome = nome;
     }
@@ -62,6 +78,14 @@ public class Habilidade {
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+
+    public void setKanji(String kanji) {
+        this.kanji = kanji;
+    }
+
+    public void setImagemUrl(String imagem) {
+        this.imagemUrl = imagem;
     }
 
     public void setId(Long id){this.id = id;}

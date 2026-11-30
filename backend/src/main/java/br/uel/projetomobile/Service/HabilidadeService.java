@@ -55,6 +55,8 @@ public class HabilidadeService {
                     h.setTipo(habilidade_atualizada.getTipo());
                     h.setRequisitos(habilidade_atualizada.getRequisitos());
                     h.setDescricao(habilidade_atualizada.getDescricao());
+                    h.setKanji(habilidade_atualizada.getKanji());
+                    h.setImagemUrl(habilidade_atualizada.getimagemUrl());
                     return repository.save(h);
                 })
                 .orElseThrow(() -> new RuntimeException("Habilidade com id " + id + " não encontrado"));
