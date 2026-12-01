@@ -1,129 +1,60 @@
-import { useEffect, useState } from 'react';
-import {
-  FlatList,
-  View,
-  Text,
-  ActivityIndicator,
-  StyleSheet,
-  Image,
-} from 'react-native';
-import api from './src/service/api';
-import CardVintage from './src/componentes/CardVintage';
+import React, { Component } from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import "react-native-gesture-handler";
+// import AddCity from "./src/AddCity";
+import TelaCriaPoder from "./src/screens/TelaCriaPoder";
+import TelaListaPoderes from "./src/screens/TelaListaPoderes";
 
-export default function App() {
-  const [habilidades, setHabilidades] = useState([]);
-  const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState(null);
+const Tab = createBottomTabNavigator();
 
-  useEffect(() => {
-    async function carregarHabilidades() {
-      try {
-        const resposta = await api.get('/habilidades');
-        console.log('Dados recebidos da API:', resposta.data);
-        setHabilidades(Array.isArray(resposta.data) ? resposta.data : []);
-      } catch (err) {
-        setErro('Não foi possível conectar ao servidor.');
-      } finally {
-        setCarregando(false);
-      }
-    }
-    carregarHabilidades();
-  }, []);
+export default class App extends Component {
+  state = {
+    poderes: [],
+  };
 
-  return (
-    <View style={styles.container}>
-      <Image
-        source={require('./assets/background.jpg')}
-        style={styles.imagemFundo}
-        resizeMode="cover"
-      />
+/*
+  addCity = (city) => {
+    const cities = this.state.cities;
+    cities.push(city);
+    this.setState({ cities });
+    console.log("estado do app.js: ", this.state);
+  };
 
-      {carregando ? (
-        <View style={styles.centralizado}>
-          <ActivityIndicator size="large" color="#EFE3C8" />
-          <Text style={styles.textoStatus}>Carregando o sistema...</Text>
-        </View>
-      ) : erro ? (
-        <View style={styles.centralizado}>
-          <Text style={styles.textoStatus}>{erro}</Text>
-        </View>
-      ) : (
-        <FlatList
-          style={styles.lista}
-          contentContainerStyle={styles.conteudo}
-          data={habilidades}
-          keyExtractor={(item) => String(item.id)}
-          ItemSeparatorComponent={() => <View style={styles.separador} />}
-          ListEmptyComponent={
-            <View style={styles.centralizado}>
-              <Text style={styles.textoStatus}>
-              Nenhuma habilidade encontrada no banco de dados.
-              </Text>
-            </View>
-          }
-          renderItem={({ item }) => (
-            <View style={styles.itemWrapper}>
-              <CardVintage
-                kanji={item.kanji || '技'}
-                nome={item.nome}
-                tipo={item.tipo}
-                requisitos={item.requisitos}
-                descricao={item.descricao}
-                imagem={
-                  item.imagemUrl
-                    ? { uri: item.imagemUrl }
-                    : require('./assets/shiba.jpg')
-                }
-              />
-            </View>
-          )}
-        />
-      )}
-    </View>
-  );
+  addLocation = (location, city) => {
+    console.log("location ", location);
+
+    const index = this.state.cities.findIndex((item) => {
+      return item.id === city.id;
+    });
+
+    const newCity = {
+      city: this.state.cities[index].city,
+      country: this.state.cities[index].country,
+      id: this.state.cities[index].id,
+      locations: [...this.state.cities[index].locations, location],
+    };
+
+    const cities = [
+      ...this.state.cities.slice(0, index),
+      newCity,
+      ...this.state.cities.slice(index + 1),
+    ];
+
+    this.setState({
+      cities,
+    });
+  };
+*/
+
+  render() {
+    return (
+      <NavigationContainer>
+        <Tab.Navigator>
+          <Tab.Screen name="Lista Poderes" component={TelaListaPoderes} />
+          <Tab.Screen name="Cria Poder" component={TelaCriaPoder} />
+        </Tab.Navigator>
+      </NavigationContainer>
+    );
+  }
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#2B211A',
-  },
-  imagemFundo: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    width: '100%',
-    height: '100%',
-    zIndex: 0,
-
-  },
-  lista: {
-    flex: 1,
-    backgroundColor: 'transparent',
-    zIndex: 1,
-  },
-  conteudo: {
-    paddingVertical: 40,
-  },
-  separador: {
-    height: 75,
-  },
-  itemWrapper: {
-    width: '100%',
-    alignItems: 'center',
-  },
-  centralizado: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-    zIndex: 1,
-  },
-  textoStatus: {
-    color: '#EFE3C8',
-    marginTop: 12,
-    fontSize: 16,
-  },
-});
