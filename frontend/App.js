@@ -49,6 +49,7 @@ export default function App() {
       const resposta = await api.get(rota, config);
       setHabilidades(Array.isArray(resposta.data) ? resposta.data : []);
     } catch (err) {
+      console.log('Erro na API:', err.message);
       setErro('Não foi possível conectar ao servidor.');
     } finally {
       setCarregandoInicial(false);

@@ -11,6 +11,7 @@ import { Ionicons } from '@expo/vector-icons';
 const FONTE_VINTAGE = Platform.select({
   ios: 'Georgia',
   android: 'serif',
+  default: 'Georgia',
 });
 
 export default function CardVintage({
@@ -54,7 +55,6 @@ export default function CardVintage({
           </View>
         </View>
 
-        {/* Barra discreta de ações do card */}
         <View style={styles.acoesCard}>
           <TouchableOpacity style={styles.botaoAcao} onPress={onEditar}>
             <Ionicons name="create-outline" size={16} color="#4A3525" />
@@ -74,46 +74,92 @@ export default function CardVintage({
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#2B211A',
+  cardExterno: {
+    width: '90%',
+    backgroundColor: '#EFE3C8',
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: '#4A3525',
+    padding: 6,
+    marginVertical: 12,
+    elevation: 4,
+    shadowColor: '#2B1B12',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.25,
+    shadowRadius: 5,
   },
-  imagemFundo: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+  cardInterno: {
+    borderWidth: 1,
+    borderColor: '#9C8262',
+    borderRadius: 6,
+    padding: 14,
+    alignItems: 'center',
+  },
+  kanji: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#2B1B12',
+    letterSpacing: 6,
+    marginBottom: 10,
+    textAlign: 'center',
+  },
+  molduraImagem: {
+    width: '72%',
+    aspectRatio: 4 / 3,
+    backgroundColor: '#DFCFAF',
+    padding: 5,
+    borderWidth: 2,
+    borderColor: '#5C4033',
+    borderRadius: 4,
+    marginBottom: 14,
+  },
+  imagem: {
     width: '100%',
     height: '100%',
-    zIndex: 0,
+    borderWidth: 1,
+    borderColor: '#8C6B4A',
+    resizeMode: 'cover',
   },
-  lista: {
-    flex: 1,
-    backgroundColor: 'transparent',
-    zIndex: 1,
-  },
-  conteudo: {
-    paddingVertical: 40,
-  },
-  separador: {
-    height: 24,
-  },
-  itemWrapper: {
+  tabelaInfo: {
     width: '100%',
-    alignItems: 'center',
+    borderTopWidth: 1.5,
+    borderTopColor: '#6E5239',
   },
-  centralizado: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-    zIndex: 1,
+  linha: {
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#C9B592',
   },
-  textoStatus: {
-    color: '#EFE3C8',
-    marginTop: 12,
-    fontSize: 16,
+  ultimaLinha: {
+    borderBottomWidth: 0,
+    paddingBottom: 2,
+  },
+  label: {
+    fontFamily: FONTE_VINTAGE,
+    fontSize: 11,
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    color: '#7A5C43',
+    marginBottom: 2,
+  },
+  valorDestaque: {
+    fontFamily: FONTE_VINTAGE,
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#2B1B12',
+  },
+  valor: {
+    fontFamily: FONTE_VINTAGE,
+    fontSize: 14,
+    color: '#3B281E',
+  },
+  valorDescricao: {
+    fontFamily: FONTE_VINTAGE,
+    fontSize: 13.5,
+    color: '#3B281E',
+    lineHeight: 20,
+    textAlign: 'justify',
   },
   acoesCard: {
     flexDirection: 'row',
