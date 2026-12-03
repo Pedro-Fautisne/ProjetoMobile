@@ -71,4 +71,79 @@ export default function CardVintage({
       </View>
     </View>
   );
-} 
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#2B211A',
+  },
+  imagemFundo: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: '100%',
+    height: '100%',
+    zIndex: 0,
+  },
+  lista: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    zIndex: 1,
+  },
+  conteudo: {
+    paddingVertical: 40,
+  },
+  separador: {
+    height: 24,
+  },
+  itemWrapper: {
+    width: '100%',
+    alignItems: 'center',
+  },
+  centralizado: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    zIndex: 1,
+  },
+  textoStatus: {
+    color: '#EFE3C8',
+    marginTop: 12,
+    fontSize: 16,
+  },
+  acoesCard: {
+    flexDirection: 'row',
+    width: '100%',
+    marginTop: 12,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#C9B592',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+  },
+  botaoAcao: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 4,
+    paddingHorizontal: 14,
+    gap: 5,
+  },
+  divisorAcao: {
+    width: 1,
+    height: 16,
+    backgroundColor: '#C9B592',
+  },
+  textoAcao: {
+    fontFamily: FONTE_VINTAGE,
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#4A3525',
+  },
+  textoExcluir: {
+    color: '#7A2E22',
+  },
+});

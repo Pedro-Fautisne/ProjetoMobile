@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-// Kanji reserva caso a tradução falhe ou não tenha o kanji (baseado no tipo)
+// Kanji reservado caso a tradução falhe ou não tenha o kanji correspondente
 const KANJI_POR_TIPO = {
   Intelectual: '智',
   'Arma de fogo/Físico': '銃',
