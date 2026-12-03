@@ -75,16 +75,15 @@ export default function FormularioHabilidade({
       <View style={styles.cardExterno}>
         <View style={styles.cardInterno}>
           <Text style={styles.titulo}>
-            {habilidadeEditando ? 'Editar Talento' : 'Novo Talento'}
+            {habilidadeEditando ? 'Editar Habilidade' : 'Novo Habilidade'}
           </Text>
 
           {/* Aviso de Kanji automático */}
           <View style={styles.seloKanji}>
-            <Ionicons name="sparkles-outline" size={14} color="#5C4033" />
             <Text style={styles.textoSeloKanji}>
               {habilidadeEditando?.kanji
                 ? `Kanji vinculado: ${habilidadeEditando.kanji}`
-                : 'Kanji gerado automaticamente pelo sistema'}
+                : 'Kanji gerado automaticamente'}
             </Text>
           </View>
 
@@ -137,7 +136,7 @@ export default function FormularioHabilidade({
             <Text style={styles.label}>Descrição *</Text>
             <TextInput
               style={[styles.input, styles.inputMultilinha]}
-              placeholder="Descreva os efeitos e regras do talento..."
+              placeholder="Descreva a sua nova habilidade"
               placeholderTextColor="#9C8262"
               multiline
               numberOfLines={4}
